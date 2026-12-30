@@ -1,0 +1,2602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2027 — Shreya ♡</title>
+
+    <!-- Expressive romantic typography matching the reel aesthetic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,600;1,700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* =====================================================================
+           1. DESIGN TOKENS & BASE RESET
+           ===================================================================== */
+        :root
+        {
+            --bg-void: #120616;
+            --bg-plum: #210a24;
+            --bg-burgundy: #350d2d;
+            --rose-core: #ff4d94;
+            --rose-soft: #ff85b3;
+            --rose-pale: #ffd1e3;
+            --cream-gold: #fff3dc;
+            --border-glow: rgba(255, 133, 179, 0.45);
+            --glass-dark: rgba(26, 9, 30, 0.52);
+            --polaroid-white: #ffffff;
+            --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        *,
+        *::before,
+        *::after
+        {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html
+        {
+            scroll-behavior: smooth;
+            background-color: var(--bg-void);
+            color: var(--cream-gold);
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+        }
+
+        body
+        {
+            min-height: 100vh;
+            background: radial-gradient(circle at 50% 25%, #3a1033 0%, #1d0821 48%, #0f0513 100%);
+            overflow-x: hidden;
+            position: relative;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body.countdown-locked
+        {
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* Full-screen ambient canvas for cherry blossom petals, bokeh & fireworks */
+        #ambient-canvas
+        {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 40;
+        }
+
+        /* =====================================================================
+           2. PERSISTENT TOP NAVIGATION BAR
+           ===================================================================== */
+        .top-bar
+        {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 60;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 24px;
+            pointer-events: none;
+        }
+
+        .top-bar > *
+        {
+            pointer-events: auto;
+        }
+
+        .emblem-btn
+        {
+            width: 44px;
+            height: 44px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 160, 198, 0.42);
+            background: rgba(24, 8, 28, 0.55);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: var(--rose-pale);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 0 18px rgba(255, 77, 148, 0.28);
+            transition: transform 0.35s var(--ease-cinematic), box-shadow 0.35s var(--ease-cinematic), border-color 0.35s ease;
+        }
+
+        .emblem-btn:hover
+        {
+            transform: scale(1.08);
+            border-color: rgba(255, 180, 212, 0.85);
+            box-shadow: 0 0 26px rgba(255, 77, 148, 0.55);
+        }
+
+        .music-pill
+        {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 18px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 148, 190, 0.52);
+            background: rgba(28, 9, 32, 0.62);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            color: var(--cream-gold);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.84rem;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 77, 148, 0.3);
+            transition: transform 0.35s var(--ease-cinematic), background-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .music-pill:hover
+        {
+            transform: translateY(-2px);
+            background: rgba(54, 15, 48, 0.78);
+            box-shadow: 0 0 28px rgba(255, 77, 148, 0.55);
+        }
+
+        .music-pill.is-playing
+        {
+            border-color: rgba(255, 175, 208, 0.85);
+            background: linear-gradient(135deg, rgba(255, 77, 148, 0.38), rgba(62, 16, 56, 0.75));
+            box-shadow: 0 0 26px rgba(255, 77, 148, 0.52);
+        }
+
+        .eq-bars
+        {
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 2.5px;
+            height: 13px;
+            width: 14px;
+        }
+
+        .eq-bars span
+        {
+            display: block;
+            width: 2.5px;
+            height: 4px;
+            border-radius: 2px;
+            background: var(--rose-pale);
+            transition: height 0.25s ease;
+        }
+
+        .music-pill.is-playing .eq-bars span:nth-child(1)
+        {
+            animation: eqPulse 0.75s ease-in-out infinite alternate;
+        }
+
+        .music-pill.is-playing .eq-bars span:nth-child(2)
+        {
+            animation: eqPulse 0.55s ease-in-out 0.15s infinite alternate;
+        }
+
+        .music-pill.is-playing .eq-bars span:nth-child(3)
+        {
+            animation: eqPulse 0.85s ease-in-out 0.3s infinite alternate;
+        }
+
+        @keyframes eqPulse
+        {
+            0%
+            {
+                height: 4px;
+            }
+            100%
+            {
+                height: 13px;
+            }
+        }
+
+        /* =====================================================================
+           3. SCENE 1 — COUNTDOWN INTRO SCREEN
+           ===================================================================== */
+        .scene-countdown
+        {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 32px 20px;
+            text-align: center;
+            background:
+                radial-gradient(circle at 50% 42%, rgba(255, 77, 148, 0.24) 0%, rgba(56, 14, 48, 0.55) 36%, rgba(16, 6, 20, 0.96) 78%),
+                #120616;
+            transition: opacity 0.9s var(--ease-cinematic), transform 0.9s var(--ease-cinematic), visibility 0.9s ease;
+        }
+
+        .scene-countdown.is-hidden
+        {
+            opacity: 0;
+            transform: scale(1.04);
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .countdown-eyebrow
+        {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: clamp(1rem, 2.2vw, 1.25rem);
+            letter-spacing: 0.12em;
+            color: var(--rose-pale);
+            opacity: 0.88;
+            margin-bottom: 10px;
+        }
+
+        .countdown-name
+        {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(3.6rem, 11vw, 6.4rem);
+            font-weight: 400;
+            line-height: 1.08;
+            color: var(--cream-gold);
+            text-shadow:
+                0 0 14px rgba(255, 133, 179, 0.82),
+                0 0 34px rgba(255, 77, 148, 0.62),
+                0 0 64px rgba(255, 77, 148, 0.35);
+            margin-bottom: 30px;
+            animation: softGlowPulse 3.6s ease-in-out infinite;
+        }
+
+        @keyframes softGlowPulse
+        {
+            0%, 100%
+            {
+                text-shadow:
+                    0 0 14px rgba(255, 133, 179, 0.78),
+                    0 0 32px rgba(255, 77, 148, 0.56),
+                    0 0 58px rgba(255, 77, 148, 0.32);
+            }
+            50%
+            {
+                text-shadow:
+                    0 0 18px rgba(255, 175, 208, 0.95),
+                    0 0 42px rgba(255, 77, 148, 0.78),
+                    0 0 78px rgba(255, 77, 148, 0.48);
+            }
+        }
+
+        .countdown-grid
+        {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(8px, 2vw, 18px);
+            margin-bottom: 28px;
+            flex-wrap: nowrap;
+        }
+
+        .time-box
+        {
+            width: clamp(68px, 18vw, 108px);
+            padding: clamp(14px, 2.5vw, 20px) 8px;
+            border-radius: 18px;
+            background: rgba(34, 11, 38, 0.56);
+            border: 1px solid rgba(255, 133, 179, 0.55);
+            box-shadow:
+                0 0 24px rgba(255, 77, 148, 0.24),
+                inset 0 0 18px rgba(255, 133, 179, 0.12);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: transform 0.3s var(--ease-cinematic), border-color 0.3s ease;
+        }
+
+        .time-box:hover
+        {
+            transform: translateY(-3px);
+            border-color: rgba(255, 175, 208, 0.9);
+        }
+
+        .time-value
+        {
+            display: block;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(1.75rem, 5vw, 2.9rem);
+            font-weight: 700;
+            line-height: 1.05;
+            color: #ffffff;
+            text-shadow: 0 0 16px rgba(255, 133, 179, 0.65);
+        }
+
+        .time-label
+        {
+            display: block;
+            margin-top: 6px;
+            font-size: clamp(0.64rem, 1.5vw, 0.76rem);
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--rose-pale);
+            opacity: 0.85;
+        }
+
+        .time-colon
+        {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(1.4rem, 4vw, 2.2rem);
+            font-weight: 600;
+            color: var(--rose-soft);
+            text-shadow: 0 0 14px rgba(255, 77, 148, 0.75);
+            transform: translateY(-8px);
+            user-select: none;
+        }
+
+        .countdown-subtitle
+        {
+            max-width: 460px;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: clamp(1.05rem, 2.5vw, 1.32rem);
+            line-height: 1.5;
+            color: rgba(255, 232, 240, 0.88);
+            margin-bottom: 30px;
+        }
+
+        /* Glowing rose-pink pill button (shared between Countdown & Hero) */
+        .glow-pill-btn
+        {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 13px 30px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 196, 220, 0.65);
+            background: linear-gradient(135deg, #ff4d94 0%, #e0327e 55%, #ff75ab 100%);
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.94rem;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow:
+                0 8px 28px rgba(255, 77, 148, 0.48),
+                0 0 22px rgba(255, 133, 179, 0.45);
+            transition: transform 0.35s var(--ease-cinematic), box-shadow 0.35s var(--ease-cinematic), filter 0.3s ease;
+        }
+
+        .glow-pill-btn:hover
+        {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow:
+                0 12px 36px rgba(255, 77, 148, 0.68),
+                0 0 34px rgba(255, 160, 200, 0.62);
+            filter: brightness(1.06);
+        }
+
+        .glow-pill-btn:active
+        {
+            transform: translateY(0) scale(0.99);
+        }
+
+        .glow-pill-btn .arrow-icon
+        {
+            transition: transform 0.35s var(--ease-cinematic);
+        }
+
+        .glow-pill-btn:hover .arrow-icon
+        {
+            transform: translateX(4px);
+        }
+
+        /* =====================================================================
+           4. MAIN EXPERIENCE WRAPPER (SCENES 2 & 3)
+           ===================================================================== */
+        .main-experience
+        {
+            opacity: 0;
+            transition: opacity 1s var(--ease-cinematic);
+        }
+
+        .main-experience.is-visible
+        {
+            opacity: 1;
+        }
+
+        /* =====================================================================
+           5. SCENE 2 — MOONLIT HERO LANDING SCREEN
+           ===================================================================== */
+        .scene-hero
+        {
+            position: relative;
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 90px 24px 72px;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        /* Unobstructed full-bleed painterly couple & pink moon backdrop */
+        .hero-backdrop
+        {
+            position: absolute;
+            inset: 0;
+            z-index: -3;
+            overflow: hidden;
+        }
+
+        .hero-backdrop img
+        {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 45%;
+            transform: scale(1.03);
+            animation: subtleBreathingZoom 18s ease-in-out infinite alternate;
+        }
+
+        @keyframes subtleBreathingZoom
+        {
+            0%
+            {
+                transform: scale(1.02);
+            }
+            100%
+            {
+                transform: scale(1.07);
+            }
+        }
+
+        /* Soft atmospheric edge gradients to preserve artwork while ensuring crisp text legibility */
+        .hero-vignette
+        {
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+            background:
+                radial-gradient(circle at 50% 42%, rgba(28, 8, 32, 0.34) 0%, rgba(16, 6, 20, 0.56) 72%, rgba(12, 4, 16, 0.82) 100%),
+                linear-gradient(180deg, rgba(16, 6, 20, 0.52) 0%, rgba(16, 6, 20, 0.14) 38%, rgba(16, 6, 20, 0.25) 75%, #120616 100%);
+        }
+
+        /* Top-left painterly cherry blossom branch overlay (transparent alpha) */
+        .blossom-overlay
+        {
+            position: absolute;
+            top: -14px;
+            left: -18px;
+            width: clamp(210px, 34vw, 460px);
+            height: auto;
+            z-index: 2;
+            pointer-events: none;
+            transform-origin: top left;
+            filter: drop-shadow(0 8px 22px rgba(255, 77, 148, 0.24));
+            animation: branchSway 7.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes branchSway
+        {
+            0%
+            {
+                transform: rotate(-1.2deg) translate(0, 0);
+            }
+            100%
+            {
+                transform: rotate(1.6deg) translate(4px, 3px);
+            }
+        }
+
+        /* Bottom-left glowing hanging lantern overlay (transparent alpha) */
+        .lantern-wrap
+        {
+            position: absolute;
+            bottom: 16px;
+            left: clamp(8px, 3.5vw, 44px);
+            width: clamp(86px, 12vw, 154px);
+            z-index: 3;
+            pointer-events: none;
+            transform-origin: top center;
+            animation: lanternPendulum 5.8s ease-in-out infinite alternate;
+        }
+
+        .lantern-wrap::before
+        {
+            content: '';
+            position: absolute;
+            inset: 22% 10% 18% 10%;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 174, 122, 0.45) 0%, rgba(255, 77, 148, 0.2) 55%, transparent 78%);
+            filter: blur(14px);
+            z-index: -1;
+            animation: lanternGlow 3.2s ease-in-out infinite alternate;
+        }
+
+        .lantern-wrap img
+        {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: drop-shadow(0 0 18px rgba(255, 140, 168, 0.45));
+        }
+
+        @keyframes lanternPendulum
+        {
+            0%
+            {
+                transform: rotate(-3.2deg);
+            }
+            100%
+            {
+                transform: rotate(3.2deg);
+            }
+        }
+
+        @keyframes lanternGlow
+        {
+            0%
+            {
+                opacity: 0.72;
+                transform: scale(0.95);
+            }
+            100%
+            {
+                opacity: 1;
+                transform: scale(1.12);
+            }
+        }
+
+        /* Centered Hero Typography Stack (completely free of muddy frosted boxes) */
+        .hero-content
+        {
+            position: relative;
+            z-index: 10;
+            max-width: 760px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: -18px;
+        }
+
+        .hero-happy
+        {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.8rem, 7.5vw, 5.2rem);
+            font-weight: 400;
+            line-height: 1.05;
+            color: var(--cream-gold);
+            text-shadow:
+                0 0 14px rgba(255, 133, 179, 0.85),
+                0 0 34px rgba(255, 77, 148, 0.62),
+                0 4px 18px rgba(16, 4, 20, 0.85);
+            margin-bottom: -6px;
+        }
+
+        .hero-year
+        {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            font-weight: 700;
+            font-size: clamp(4.8rem, 15vw, 9.6rem);
+            line-height: 0.96;
+            letter-spacing: 0.04em;
+            background: linear-gradient(180deg, #fffaf0 0%, #ffe0ec 48%, #ff8cb8 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 0 24px rgba(255, 77, 148, 0.68)) drop-shadow(0 6px 20px rgba(12, 4, 16, 0.85));
+            margin-bottom: 14px;
+        }
+
+        .hero-dedication
+        {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2rem, 5.4vw, 3.35rem);
+            font-weight: 400;
+            line-height: 1.2;
+            color: #ffe9f2;
+            text-shadow:
+                0 0 16px rgba(255, 105, 165, 0.85),
+                0 2px 14px rgba(16, 4, 20, 0.9);
+            margin-bottom: 12px;
+        }
+
+        .hero-subtitle
+        {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: clamp(1.05rem, 2.3vw, 1.38rem);
+            line-height: 1.5;
+            color: rgba(255, 240, 245, 0.92);
+            text-shadow: 0 2px 12px rgba(12, 4, 16, 0.95);
+            margin-bottom: 30px;
+            max-width: 560px;
+        }
+
+        .scroll-cue
+        {
+            position: absolute;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            color: rgba(255, 214, 232, 0.78);
+            font-size: 0.72rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            text-decoration: none;
+            animation: floatCue 2.2s ease-in-out infinite;
+        }
+
+        @keyframes floatCue
+        {
+            0%, 100%
+            {
+                transform: translate(-50%, 0);
+                opacity: 0.72;
+            }
+            50%
+            {
+                transform: translate(-50%, 7px);
+                opacity: 1;
+            }
+        }
+
+        /* =====================================================================
+           6. SCENE 3 — "OUR BEAUTIFUL MEMORIES" POLAROID GALLERY
+           ===================================================================== */
+        .scene-memories
+        {
+            position: relative;
+            z-index: 10;
+            padding: 88px 24px 96px;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(255, 77, 148, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 80% 75%, rgba(196, 56, 134, 0.16) 0%, transparent 50%),
+                linear-gradient(180deg, #120616 0%, #1d0922 50%, #120616 100%);
+        }
+
+        .memories-header
+        {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 56px;
+        }
+
+        .memories-title
+        {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.8rem, 7vw, 4.6rem);
+            font-weight: 400;
+            line-height: 1.12;
+            color: var(--cream-gold);
+            text-shadow:
+                0 0 14px rgba(255, 133, 179, 0.8),
+                0 0 34px rgba(255, 77, 148, 0.55);
+            margin-bottom: 10px;
+        }
+
+        .memories-subtitle
+        {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: clamp(1.05rem, 2.2vw, 1.32rem);
+            color: rgba(255, 222, 236, 0.84);
+        }
+
+        /* Staggered 4-over-3 Polaroid showcase on desktop, cleanly wrapping on smaller viewports */
+        .polaroid-grid
+        {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 34px 28px;
+        }
+
+        .polaroid-card
+        {
+            width: 242px;
+            background: var(--polaroid-white);
+            padding: 12px 12px 24px 12px;
+            border-radius: 6px;
+            box-shadow:
+                0 12px 32px rgba(0, 0, 0, 0.55),
+                0 0 28px rgba(255, 77, 148, 0.36),
+                0 0 54px rgba(255, 133, 179, 0.16);
+            cursor: pointer;
+            transform: rotate(var(--tilt, 0deg)) translateY(0);
+            transition:
+                transform 0.48s var(--ease-cinematic),
+                box-shadow 0.48s var(--ease-cinematic),
+                z-index 0s;
+            position: relative;
+            text-align: left;
+            border: none;
+            appearance: none;
+        }
+
+        .polaroid-card:hover,
+        .polaroid-card:focus-visible
+        {
+            transform: rotate(0deg) translateY(-12px) scale(1.045);
+            box-shadow:
+                0 22px 46px rgba(0, 0, 0, 0.65),
+                0 0 38px rgba(255, 77, 148, 0.68),
+                0 0 74px rgba(255, 133, 179, 0.32);
+            z-index: 15;
+            outline: none;
+        }
+
+        .polaroid-photo-wrap
+        {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            border-radius: 3px;
+            background: #230c26;
+        }
+
+        .polaroid-photo-wrap img
+        {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.65s var(--ease-cinematic);
+        }
+
+        .polaroid-card:hover .polaroid-photo-wrap img
+        {
+            transform: scale(1.06);
+        }
+
+        .polaroid-caption
+        {
+            margin-top: 14px;
+            text-align: center;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-weight: 600;
+            font-size: 1.08rem;
+            color: #3a1836;
+            line-height: 1.25;
+        }
+
+        .polaroid-date
+        {
+            margin-top: 3px;
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #9e5684;
+        }
+
+        .polaroid-card.reveal-pending
+        {
+            opacity: 0;
+            transform: rotate(var(--tilt, 0deg)) translateY(28px) scale(0.96);
+        }
+
+        .polaroid-card.is-revealed
+        {
+            opacity: 1;
+            transform: rotate(var(--tilt, 0deg)) translateY(0) scale(1);
+        }
+
+        .memories-cta-wrap
+        {
+            text-align: center;
+            margin-top: 52px;
+        }
+
+        .subtle-pill-link
+        {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 24px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 148, 190, 0.48);
+            background: rgba(34, 11, 38, 0.56);
+            color: var(--rose-pale);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.86rem;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            text-decoration: none;
+            box-shadow: 0 0 22px rgba(255, 77, 148, 0.24);
+            transition: transform 0.35s var(--ease-cinematic), background-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .subtle-pill-link:hover
+        {
+            transform: translateY(-2px);
+            background: rgba(255, 77, 148, 0.24);
+            box-shadow: 0 0 30px rgba(255, 77, 148, 0.46);
+            color: #ffffff;
+        }
+
+        /* =====================================================================
+           6B. SCENE 4 — SWEET VOICE NOTE FINALE
+           ===================================================================== */
+        .scene-voice-note
+        {
+            position: relative;
+            z-index: 10;
+            padding: 56px 24px 86px;
+            background:
+                radial-gradient(circle at 50% 45%, rgba(255, 77, 148, 0.16) 0%, rgba(42, 12, 42, 0.4) 44%, #120616 78%);
+        }
+
+        .voice-header
+        {
+            text-align: center;
+            max-width: 620px;
+            margin: 0 auto 38px;
+        }
+
+        .voice-title
+        {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.6rem, 6.8vw, 4.3rem);
+            font-weight: 400;
+            line-height: 1.12;
+            color: var(--cream-gold);
+            text-shadow:
+                0 0 14px rgba(255, 133, 179, 0.8),
+                0 0 32px rgba(255, 77, 148, 0.55);
+            margin-bottom: 8px;
+        }
+
+        .voice-subtitle
+        {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: clamp(1.04rem, 2.2vw, 1.3rem);
+            color: rgba(255, 222, 236, 0.85);
+        }
+
+        .voice-card
+        {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: clamp(22px, 4vw, 34px);
+            border-radius: 26px;
+            background: linear-gradient(155deg, rgba(44, 13, 46, 0.78) 0%, rgba(22, 7, 26, 0.9) 100%);
+            border: 1px solid rgba(255, 148, 190, 0.46);
+            box-shadow:
+                0 20px 54px rgba(0, 0, 0, 0.58),
+                0 0 36px rgba(255, 77, 148, 0.24),
+                inset 0 0 24px rgba(255, 133, 179, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .voice-meta-row
+        {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+        }
+
+        .voice-sender
+        {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .voice-avatar
+        {
+            width: 44px;
+            height: 44px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #ff4d94 0%, #ff9ac2 100%);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 18px rgba(255, 77, 148, 0.52);
+            flex-shrink: 0;
+        }
+
+        .voice-sender-name
+        {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--cream-gold);
+        }
+
+        .voice-sender-tag
+        {
+            font-size: 0.74rem;
+            color: rgba(255, 208, 228, 0.72);
+            letter-spacing: 0.04em;
+        }
+
+        .voice-time
+        {
+            font-family: 'Poppins', monospace;
+            font-size: 0.8rem;
+            color: var(--rose-pale);
+            background: rgba(255, 77, 148, 0.14);
+            border: 1px solid rgba(255, 148, 190, 0.28);
+            padding: 5px 12px;
+            border-radius: 999px;
+        }
+
+        .voice-player-row
+        {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .voice-play-btn
+        {
+            position: relative;
+            width: 58px;
+            height: 58px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 205, 226, 0.72);
+            background: linear-gradient(135deg, #ff4d94 0%, #d92b76 60%, #ff7ab0 100%);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            box-shadow:
+                0 6px 24px rgba(255, 77, 148, 0.55),
+                0 0 22px rgba(255, 133, 179, 0.4);
+            transition: transform 0.3s var(--ease-cinematic), box-shadow 0.3s ease;
+        }
+
+        .voice-play-btn:hover
+        {
+            transform: scale(1.07);
+            box-shadow:
+                0 10px 30px rgba(255, 77, 148, 0.72),
+                0 0 32px rgba(255, 165, 204, 0.62);
+        }
+
+        .voice-play-btn.is-playing::after
+        {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            border-radius: 999px;
+            border: 2px solid rgba(255, 133, 179, 0.65);
+            animation: voiceRipple 1.6s ease-out infinite;
+        }
+
+        @keyframes voiceRipple
+        {
+            0%
+            {
+                transform: scale(0.96);
+                opacity: 0.85;
+            }
+            100%
+            {
+                transform: scale(1.36);
+                opacity: 0;
+            }
+        }
+
+        .voice-waveform
+        {
+            flex: 1;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            padding: 4px 0;
+            user-select: none;
+        }
+
+        .wave-bar
+        {
+            flex: 1;
+            min-width: 3px;
+            border-radius: 999px;
+            background: rgba(255, 198, 222, 0.28);
+            transition: background-color 0.2s ease, transform 0.25s ease;
+        }
+
+        .wave-bar.is-played
+        {
+            background: linear-gradient(180deg, #fff3dc 0%, #ff78b0 60%, #ff4d94 100%);
+            box-shadow: 0 0 10px rgba(255, 77, 148, 0.45);
+        }
+
+        .voice-waveform.is-active .wave-bar.is-current
+        {
+            transform: scaleY(1.22);
+        }
+
+        .voice-actions-row
+        {
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .voice-mini-btn
+        {
+            background: rgba(255, 133, 179, 0.1);
+            border: 1px solid rgba(255, 148, 190, 0.34);
+            color: var(--rose-pale);
+            padding: 7px 15px;
+            border-radius: 999px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.76rem;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+        }
+
+        .voice-mini-btn:hover
+        {
+            background: rgba(255, 77, 148, 0.24);
+            border-color: rgba(255, 175, 208, 0.78);
+            color: #ffffff;
+        }
+
+        .voice-transcript
+        {
+            margin-top: 18px;
+            padding: 16px 18px;
+            border-radius: 16px;
+            background: rgba(16, 5, 20, 0.56);
+            border: 1px solid rgba(255, 148, 190, 0.22);
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 1.12rem;
+            line-height: 1.65;
+            color: rgba(255, 236, 244, 0.92);
+            display: none;
+        }
+
+        .voice-transcript.is-open
+        {
+            display: block;
+            animation: fadeSlideIn 0.4s var(--ease-cinematic);
+        }
+
+        @keyframes fadeSlideIn
+        {
+            0%
+            {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+            100%
+            {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* =====================================================================
+           7. ROMANTIC FOOTER
+           ===================================================================== */
+        .site-footer
+        {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 28px 20px 56px;
+            background: #120616;
+        }
+
+        .footer-signoff
+        {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(1.9rem, 4.8vw, 2.7rem);
+            color: var(--rose-pale);
+            text-shadow: 0 0 18px rgba(255, 77, 148, 0.55);
+            margin-bottom: 14px;
+        }
+
+        .replay-link
+        {
+            background: transparent;
+            border: 1px solid rgba(255, 148, 190, 0.36);
+            color: rgba(255, 214, 232, 0.85);
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.78rem;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+            transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+        }
+
+        .replay-link:hover
+        {
+            background: rgba(255, 77, 148, 0.18);
+            border-color: rgba(255, 175, 208, 0.78);
+            color: #ffffff;
+        }
+
+        /* =====================================================================
+           8. LIGHTBOX MODAL FOR POLAROID PREVIEW
+           ===================================================================== */
+        .lightbox
+        {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            background: rgba(12, 4, 16, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.35s var(--ease-cinematic), visibility 0.35s ease;
+        }
+
+        .lightbox.is-open
+        {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox-dialog
+        {
+            position: relative;
+            max-width: 460px;
+            width: 100%;
+            background: #ffffff;
+            padding: 16px 16px 28px 16px;
+            border-radius: 10px;
+            box-shadow:
+                0 24px 64px rgba(0, 0, 0, 0.78),
+                0 0 46px rgba(255, 77, 148, 0.48);
+            transform: scale(0.94);
+            transition: transform 0.35s var(--ease-cinematic);
+        }
+
+        .lightbox.is-open .lightbox-dialog
+        {
+            transform: scale(1);
+        }
+
+        .lightbox-img
+        {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 4px;
+            display: block;
+        }
+
+        .lightbox-caption
+        {
+            margin-top: 16px;
+            text-align: center;
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-weight: 600;
+            font-size: 1.38rem;
+            color: #341330;
+        }
+
+        .lightbox-date
+        {
+            margin-top: 4px;
+            text-align: center;
+            font-size: 0.78rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #9e5684;
+        }
+
+        .lightbox-controls
+        {
+            margin-top: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .lb-btn
+        {
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 77, 148, 0.35);
+            background: #fff0f6;
+            color: #961e56;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+        }
+
+        .lb-btn:hover
+        {
+            background: #ff4d94;
+            color: #ffffff;
+            transform: translateY(-1px);
+        }
+
+        .lb-close
+        {
+            position: absolute;
+            top: -16px;
+            right: -16px;
+            width: 38px;
+            height: 38px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 185, 214, 0.8);
+            background: #2b0c2b;
+            color: #ffffff;
+            font-size: 1.2rem;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+            transition: transform 0.25s ease, background-color 0.25s ease;
+        }
+
+        .lb-close:hover
+        {
+            background: #ff4d94;
+            transform: scale(1.08);
+        }
+
+        /* =====================================================================
+           9. RESPONSIVE REFINEMENTS
+           ===================================================================== */
+        @media (max-width: 768px)
+        {
+            .top-bar
+            {
+                padding: 14px 16px;
+            }
+
+            .blossom-overlay
+            {
+                width: clamp(160px, 46vw, 260px);
+            }
+
+            .lantern-wrap
+            {
+                width: clamp(68px, 18vw, 102px);
+                bottom: 58px;
+                left: 6px;
+            }
+
+            .polaroid-grid
+            {
+                gap: 24px 18px;
+            }
+
+            .polaroid-card
+            {
+                width: min(260px, 84vw);
+            }
+        }
+    </style>
+</head>
+<body class="countdown-locked">
+
+    <!-- Full-screen 60 FPS Ambient Canvas (Cherry Blossom Petals, Bokeh, Fireworks) -->
+    <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+    <!-- Persistent Minimal Top Navigation Bar -->
+    <header class="top-bar">
+        <button
+            type="button"
+            id="btn-back-countdown"
+            class="emblem-btn"
+            title="View New Year Countdown"
+            aria-label="View New Year Countdown"
+        >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21s-7-4.35-9.33-8.36C.73 9.33 2.53 5 6.4 5c2.14 0 3.67 1.15 4.6 2.45C11.93 6.15 13.46 5 15.6 5c3.87 0 5.67 4.33 3.73 7.64C19 16.65 12 21 12 21z"></path>
+            </svg>
+        </button>
+
+        <button
+            type="button"
+            id="btn-music-toggle"
+            class="music-pill"
+            aria-pressed="false"
+            aria-label="Toggle Romantic Music"
+        >
+            <span class="eq-bars" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+            <span id="music-label">Music Off</span>
+        </button>
+    </header>
+
+    <!-- =====================================================================
+         SCENE 1 — COUNTDOWN INTRO SCREEN
+         ===================================================================== -->
+    <section id="scene-countdown" class="scene-countdown" aria-label="New Year 2027 Countdown">
+        <p class="countdown-eyebrow">A Special New Year Surprise For</p>
+        <h1 class="countdown-name" id="countdown-recipient">Shreya ♡</h1>
+
+        <div class="countdown-grid" role="timer" aria-live="polite">
+            <div class="time-box">
+                <span class="time-value" id="cd-days">00</span>
+                <span class="time-label">Days</span>
+            </div>
+            <span class="time-colon" aria-hidden="true">:</span>
+            <div class="time-box">
+                <span class="time-value" id="cd-hours">00</span>
+                <span class="time-label">Hours</span>
+            </div>
+            <span class="time-colon" aria-hidden="true">:</span>
+            <div class="time-box">
+                <span class="time-value" id="cd-minutes">00</span>
+                <span class="time-label">Minutes</span>
+            </div>
+            <span class="time-colon" aria-hidden="true">:</span>
+            <div class="time-box">
+                <span class="time-value" id="cd-seconds">00</span>
+                <span class="time-label">Seconds</span>
+            </div>
+        </div>
+
+        <p class="countdown-subtitle" id="countdown-subtitle-text">
+            Counting every heartbeat until our magical 2027 begins...
+        </p>
+
+        <button type="button" id="btn-enter-surprise" class="glow-pill-btn">
+            <span>Open Your Surprise</span>
+            <span class="arrow-icon" aria-hidden="true">→</span>
+        </button>
+    </section>
+
+    <!-- =====================================================================
+         MAIN EXPERIENCE (SCENES 2 & 3)
+         ===================================================================== -->
+    <main id="main-experience" class="main-experience">
+
+        <!-- SCENE 2 — MOONLIT COUPLE HERO LANDING SCREEN -->
+        <section id="scene-hero" class="scene-hero" aria-label="Happy New Year 2027 Greeting">
+            <div class="hero-backdrop" aria-hidden="true">
+                <img src="assets/hero_bg.jpg" alt="">
+            </div>
+            <div class="hero-vignette" aria-hidden="true"></div>
+
+            <!-- Transparent Painterly Cherry Blossom Branch (Top-Left) -->
+            <img
+                class="blossom-overlay"
+                src="assets/cherry_blossom.webp"
+                alt=""
+                aria-hidden="true"
+            >
+
+            <!-- Transparent Glowing Hanging Lantern (Bottom-Left) -->
+            <div class="lantern-wrap" aria-hidden="true">
+                <img src="assets/hanging_lantern.webp" alt="">
+            </div>
+
+            <!-- Centered Glowing Typography Stack -->
+            <div class="hero-content">
+                <h2 class="hero-happy">Happy New Year</h2>
+                <div class="hero-year">2027</div>
+                <p class="hero-dedication" id="hero-dedication-text">To my favorite person, Shreya ♡</p>
+                <p class="hero-subtitle" id="hero-subtitle-text">
+                    Every moment with you turns ordinary nights into something unforgettable.
+                </p>
+
+                <a href="#scene-memories" id="btn-explore-memories" class="glow-pill-btn">
+                    <span>Our Beautiful Memories</span>
+                    <span class="arrow-icon" aria-hidden="true">→</span>
+                </a>
+            </div>
+
+            <a href="#scene-memories" class="scroll-cue" aria-label="Scroll to Memories">
+                <span>Scroll</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 9l6 6 6-6"></path>
+                </svg>
+            </a>
+        </section>
+
+        <!-- SCENE 3 — "OUR BEAUTIFUL MEMORIES" POLAROID GALLERY -->
+        <section id="scene-memories" class="scene-memories" aria-label="Our Beautiful Memories">
+            <div class="memories-header">
+                <h2 class="memories-title">Our Beautiful Memories</h2>
+                <p class="memories-subtitle" id="gallery-subtitle-text">
+                    Seven little snapshots of forever, glowing under the midnight sky
+                </p>
+            </div>
+
+            <div id="polaroid-grid" class="polaroid-grid"></div>
+
+            <div class="memories-cta-wrap">
+                <a href="#scene-voice-note" class="subtle-pill-link">
+                    <span>One Last Thing — Listen to My Voice Note</span>
+                    <span aria-hidden="true">♪</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- SCENE 4 — SWEET VOICE NOTE FINALE -->
+        <section id="scene-voice-note" class="scene-voice-note" aria-label="Sweet New Year Voice Note">
+            <div class="voice-header">
+                <h2 class="voice-title">A Little Voice Note For You</h2>
+                <p class="voice-subtitle" id="voice-subtitle-text">
+                    Press play and close your eyes for a moment, Shreya ♡
+                </p>
+            </div>
+
+            <div class="voice-card">
+                <div class="voice-meta-row">
+                    <div class="voice-sender">
+                        <div class="voice-avatar" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                                <line x1="12" y1="19" x2="12" y2="22"></line>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="voice-sender-name">Midnight Wish for Shreya ♡</div>
+                            <div class="voice-sender-tag">Recorded for New Year 2027</div>
+                        </div>
+                    </div>
+                    <span id="voice-time" class="voice-time">0:00 / 0:31</span>
+                </div>
+
+                <div class="voice-player-row">
+                    <button type="button" id="btn-voice-play" class="voice-play-btn" aria-label="Play voice note" aria-pressed="false">
+                        <svg id="voice-icon-play" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                        </svg>
+                        <svg id="voice-icon-pause" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="display:none;" aria-hidden="true">
+                            <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+                            <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+                        </svg>
+                    </button>
+
+                    <div id="voice-waveform" class="voice-waveform" role="slider" tabindex="0" aria-label="Voice note progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+                </div>
+
+                <div class="voice-actions-row">
+                    <button type="button" id="btn-voice-replay" class="voice-mini-btn">↺ Replay From Start</button>
+                    <button type="button" id="btn-voice-transcript" class="voice-mini-btn" aria-expanded="false">Read Written Note</button>
+                </div>
+
+                <div id="voice-transcript" class="voice-transcript"></div>
+            </div>
+        </section>
+
+        <!-- ROMANTIC FOOTER -->
+        <footer class="site-footer">
+            <p class="footer-signoff" id="footer-signoff-text">Here's to 2027 &amp; every year after, Shreya ♡</p>
+            <button type="button" id="btn-replay-countdown" class="replay-link">
+                Replay Countdown
+            </button>
+        </footer>
+    </main>
+
+    <!-- LIGHTBOX MODAL FOR FULL POLAROID VIEW -->
+    <div id="lightbox-modal" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption-text">
+        <div class="lightbox-dialog">
+            <button type="button" id="lb-close" class="lb-close" aria-label="Close memory">&times;</button>
+            <img id="lb-image" class="lightbox-img" src="" alt="">
+            <p id="lightbox-caption-text" class="lightbox-caption"></p>
+            <p id="lightbox-date-text" class="lightbox-date"></p>
+            <div class="lightbox-controls">
+                <button type="button" id="lb-prev" class="lb-btn">← Previous</button>
+                <button type="button" id="lb-next" class="lb-btn">Next →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Optional custom audio hook (falls back to built-in romantic Web Audio piano if empty) -->
+    <audio id="custom-audio" loop preload="none"></audio>
+    <audio id="voice-note-audio" preload="metadata" src="assets/voice_note.mp3"></audio>
+
+    <script>
+        /* =====================================================================
+           CUSTOMIZATION CONFIG — Edit any text, date, photo, or song URL here
+           ===================================================================== */
+        const CONFIG =
+        {
+            recipientName: "Shreya ♡",
+            targetDate: "2027-01-01T00:00:00",
+            countdownSubtitle: "Counting every heartbeat until our magical 2027 begins...",
+            heroDedication: "To my favorite person, Shreya ♡",
+            heroSubtitle: "Every moment with you turns ordinary nights into something unforgettable.",
+            gallerySubtitle: "Seven little snapshots of forever, glowing under the midnight sky",
+            footerSignoff: "Here's to 2027 & every year after, Shreya ♡",
+            musicUrl: "",
+            voiceNoteSubtitle: "Press play and close your eyes for a moment, Shreya ♡",
+            voiceNoteTranscript: "Hey Shreya. Happy New Year, 2027. I just wanted to leave you this little voice note to remind you how much you mean to me. Every laugh, every late-night talk, and every quiet moment with you made this past year my favorite one yet. Here's to a brand-new year of dreaming together, growing together, and making a thousand more memories. Thank you for being my favorite person. Happy New Year, Shreya. ♡",
+            memories:
+            [
+                {
+                    id: 1,
+                    src: "assets/mem_1.jpg",
+                    caption: "Walking hand in hand beneath the fairy lights",
+                    date: "Spring Evening",
+                    tilt: "-3.4deg"
+                },
+                {
+                    id: 2,
+                    src: "assets/mem_2.jpg",
+                    caption: "Warm coffee & endless late-night talks",
+                    date: "Cozy Cafe Night",
+                    tilt: "2.6deg"
+                },
+                {
+                    id: 3,
+                    src: "assets/mem_3.jpg",
+                    caption: "Watching pastel sunsets melt into the lake",
+                    date: "Golden Hour",
+                    tilt: "-2.2deg"
+                },
+                {
+                    id: 4,
+                    src: "assets/mem_4.jpg",
+                    caption: "Sparklers, laughter & midnight wishes",
+                    date: "Starlit Celebration",
+                    tilt: "3.1deg"
+                },
+                {
+                    id: 5,
+                    src: "assets/mem_5.jpg",
+                    caption: "Falling sakura petals & quiet promises",
+                    date: "Twilight Picnic",
+                    tilt: "-2.8deg"
+                },
+                {
+                    id: 6,
+                    src: "assets/mem_6.jpg",
+                    caption: "Sharing one umbrella on glowing rainy streets",
+                    date: "Monsoon Magic",
+                    tilt: "2.1deg"
+                },
+                {
+                    id: 7,
+                    src: "assets/mem_7.jpg",
+                    caption: "Just us, city lights & a sky full of dreams",
+                    date: "Rooftop Midnight",
+                    tilt: "-3.0deg"
+                }
+            ]
+        };
+
+        /* =====================================================================
+           APPLICATION STATE
+           ===================================================================== */
+        const state =
+        {
+            revealed: false,
+            musicPlaying: false,
+            activeMemoryIndex: 0,
+            countdownTimerId: null
+        };
+
+        /* =====================================================================
+           DOM REFERENCES
+           ===================================================================== */
+        const dom =
+        {
+            body: document.body,
+            canvas: document.getElementById("ambient-canvas"),
+            sceneCountdown: document.getElementById("scene-countdown"),
+            mainExperience: document.getElementById("main-experience"),
+            countdownRecipient: document.getElementById("countdown-recipient"),
+            countdownSubtitle: document.getElementById("countdown-subtitle-text"),
+            heroDedication: document.getElementById("hero-dedication-text"),
+            heroSubtitle: document.getElementById("hero-subtitle-text"),
+            gallerySubtitle: document.getElementById("gallery-subtitle-text"),
+            footerSignoff: document.getElementById("footer-signoff-text"),
+            cdDays: document.getElementById("cd-days"),
+            cdHours: document.getElementById("cd-hours"),
+            cdMinutes: document.getElementById("cd-minutes"),
+            cdSeconds: document.getElementById("cd-seconds"),
+            btnEnterSurprise: document.getElementById("btn-enter-surprise"),
+            btnBackCountdown: document.getElementById("btn-back-countdown"),
+            btnReplayCountdown: document.getElementById("btn-replay-countdown"),
+            btnMusicToggle: document.getElementById("btn-music-toggle"),
+            musicLabel: document.getElementById("music-label"),
+            polaroidGrid: document.getElementById("polaroid-grid"),
+            lightbox: document.getElementById("lightbox-modal"),
+            lbImage: document.getElementById("lb-image"),
+            lbCaption: document.getElementById("lightbox-caption-text"),
+            lbDate: document.getElementById("lightbox-date-text"),
+            lbPrev: document.getElementById("lb-prev"),
+            lbNext: document.getElementById("lb-next"),
+            lbClose: document.getElementById("lb-close"),
+            customAudio: document.getElementById("custom-audio"),
+            sceneHero: document.getElementById("scene-hero"),
+            blossomOverlay: document.querySelector(".blossom-overlay"),
+            lanternWrap: document.querySelector(".lantern-wrap"),
+            voiceAudio: document.getElementById("voice-note-audio"),
+            voiceSubtitle: document.getElementById("voice-subtitle-text"),
+            voicePlayBtn: document.getElementById("btn-voice-play"),
+            voiceIconPlay: document.getElementById("voice-icon-play"),
+            voiceIconPause: document.getElementById("voice-icon-pause"),
+            voiceWaveform: document.getElementById("voice-waveform"),
+            voiceTime: document.getElementById("voice-time"),
+            voiceReplayBtn: document.getElementById("btn-voice-replay"),
+            voiceTranscriptBtn: document.getElementById("btn-voice-transcript"),
+            voiceTranscriptBox: document.getElementById("voice-transcript")
+        };
+
+        /* =====================================================================
+           ROMANTIC MUSIC ENGINE (Web Audio Felt-Piano + Optional Custom MP3)
+           ===================================================================== */
+        const musicEngine = (function ()
+        {
+            let audioCtx = null;
+            let masterGain = null;
+            let loopTimer = null;
+            let stepIndex = 0;
+
+            /* Dreamy romantic arpeggio sequence in D Major / B Minor (Hz) */
+            const melodyNotes =
+            [
+                293.66, 369.99, 440.00, 554.37, 659.25, 554.37, 440.00, 369.99,
+                246.94, 369.99, 440.00, 493.88, 587.33, 493.88, 440.00, 369.99,
+                196.00, 293.66, 369.99, 440.00, 587.33, 440.00, 369.99, 293.66,
+                220.00, 329.63, 440.00, 493.88, 554.37, 493.88, 440.00, 329.63
+            ];
+
+            const padChords =
+            [
+                [146.83, 220.00, 293.66],
+                [123.47, 185.00, 246.94],
+                [98.00, 146.83, 196.00],
+                [110.00, 164.81, 220.00]
+            ];
+
+            function ensureContext()
+            {
+                if (!audioCtx)
+                {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContextClass();
+                    masterGain = audioCtx.createGain();
+                    masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+                    masterGain.connect(audioCtx.destination);
+                }
+                if (audioCtx.state === "suspended")
+                {
+                    audioCtx.resume();
+                }
+            }
+
+            function playSoftNote(freq, startTime, duration, volume)
+            {
+                const osc = audioCtx.createOscillator();
+                const overtone = audioCtx.createOscillator();
+                const filter = audioCtx.createBiquadFilter();
+                const env = audioCtx.createGain();
+
+                osc.type = "triangle";
+                osc.frequency.setValueAtTime(freq, startTime);
+
+                overtone.type = "sine";
+                overtone.frequency.setValueAtTime(freq * 2, startTime);
+
+                filter.type = "lowpass";
+                filter.frequency.setValueAtTime(1450, startTime);
+                filter.frequency.exponentialRampToValueAtTime(520, startTime + duration);
+
+                env.gain.setValueAtTime(0.0001, startTime);
+                env.gain.linearRampToValueAtTime(volume, startTime + 0.04);
+                env.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+                const overtoneGain = audioCtx.createGain();
+                overtoneGain.gain.setValueAtTime(0.18, startTime);
+
+                osc.connect(filter);
+                overtone.connect(overtoneGain);
+                overtoneGain.connect(filter);
+                filter.connect(env);
+                env.connect(masterGain);
+
+                osc.start(startTime);
+                overtone.start(startTime);
+                osc.stop(startTime + duration + 0.05);
+                overtone.stop(startTime + duration + 0.05);
+            }
+
+            function playWarmPad(chord, startTime)
+            {
+                chord.forEach(function (freq)
+                {
+                    const osc = audioCtx.createOscillator();
+                    const env = audioCtx.createGain();
+
+                    osc.type = "sine";
+                    osc.frequency.setValueAtTime(freq, startTime);
+
+                    env.gain.setValueAtTime(0.0001, startTime);
+                    env.gain.linearRampToValueAtTime(0.045, startTime + 1.1);
+                    env.gain.exponentialRampToValueAtTime(0.0001, startTime + 3.6);
+
+                    osc.connect(env);
+                    env.connect(masterGain);
+
+                    osc.start(startTime);
+                    osc.stop(startTime + 3.7);
+                });
+            }
+
+            function scheduleStep()
+            {
+                if (!audioCtx || !state.musicPlaying)
+                {
+                    return;
+                }
+
+                const now = audioCtx.currentTime;
+                const noteFreq = melodyNotes[stepIndex % melodyNotes.length];
+                playSoftNote(noteFreq, now, 1.85, 0.13);
+
+                if (stepIndex % 8 === 0)
+                {
+                    const chordIndex = Math.floor(stepIndex / 8) % padChords.length;
+                    playWarmPad(padChords[chordIndex], now);
+                }
+
+                stepIndex += 1;
+            }
+
+            function start()
+            {
+                if (CONFIG.musicUrl)
+                {
+                    if (dom.customAudio.src !== CONFIG.musicUrl)
+                    {
+                        dom.customAudio.src = CONFIG.musicUrl;
+                    }
+                    dom.customAudio.volume = 0.55;
+                    dom.customAudio.play().catch(function ()
+                    {
+                        /* Fallback gracefully if browser blocks autoplay */
+                    });
+                    return;
+                }
+
+                ensureContext();
+                const now = audioCtx.currentTime;
+                masterGain.gain.cancelScheduledValues(now);
+                masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.0001), now);
+                masterGain.gain.linearRampToValueAtTime(0.75, now + 0.8);
+
+                if (loopTimer)
+                {
+                    clearInterval(loopTimer);
+                }
+
+                scheduleStep();
+                loopTimer = setInterval(scheduleStep, 480);
+            }
+
+            function stop()
+            {
+                if (CONFIG.musicUrl)
+                {
+                    dom.customAudio.pause();
+                    return;
+                }
+
+                if (loopTimer)
+                {
+                    clearInterval(loopTimer);
+                    loopTimer = null;
+                }
+
+                if (audioCtx && masterGain)
+                {
+                    const now = audioCtx.currentTime;
+                    masterGain.gain.cancelScheduledValues(now);
+                    masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+                    masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.45);
+                }
+            }
+
+            function setDucking(isDucked)
+            {
+                if (CONFIG.musicUrl)
+                {
+                    dom.customAudio.volume = isDucked ? 0.14 : 0.55;
+                    return;
+                }
+
+                if (audioCtx && masterGain && state.musicPlaying)
+                {
+                    const now = audioCtx.currentTime;
+                    masterGain.gain.cancelScheduledValues(now);
+                    masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+                    masterGain.gain.linearRampToValueAtTime(isDucked ? 0.14 : 0.75, now + 0.5);
+                }
+            }
+
+            return { start: start, stop: stop, setDucking: setDucking };
+        })();
+
+        function setMusicState(shouldPlay)
+        {
+            state.musicPlaying = shouldPlay;
+            dom.btnMusicToggle.classList.toggle("is-playing", shouldPlay);
+            dom.btnMusicToggle.setAttribute("aria-pressed", shouldPlay ? "true" : "false");
+            dom.musicLabel.textContent = shouldPlay ? "Music On" : "Music Off";
+
+            if (shouldPlay)
+            {
+                musicEngine.start();
+            }
+            else
+            {
+                musicEngine.stop();
+            }
+        }
+
+        /* =====================================================================
+           COUNTDOWN LOGIC & SCENE TRANSITIONS
+           ===================================================================== */
+        function padTwo(num)
+        {
+            return String(Math.max(0, num)).padStart(2, "0");
+        }
+
+        function updateCountdown()
+        {
+            const targetMs = new Date(CONFIG.targetDate).getTime();
+            const nowMs = Date.now();
+            const diff = Math.max(0, targetMs - nowMs);
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            dom.cdDays.textContent = padTwo(days);
+            dom.cdHours.textContent = padTwo(hours);
+            dom.cdMinutes.textContent = padTwo(minutes);
+            dom.cdSeconds.textContent = padTwo(seconds);
+
+            if (diff === 0 && !state.revealed)
+            {
+                revealMainExperience(false);
+            }
+        }
+
+        function revealMainExperience(enableMusic)
+        {
+            state.revealed = true;
+            dom.sceneCountdown.classList.add("is-hidden");
+            dom.mainExperience.classList.add("is-visible");
+            dom.body.classList.remove("countdown-locked");
+            window.scrollTo({ top: 0, behavior: "instant" });
+
+            /* Launch celebratory fireworks burst in the upper sky */
+            ambientEngine.triggerCelebrationBurst();
+
+            if (enableMusic && !state.musicPlaying)
+            {
+                setMusicState(true);
+            }
+        }
+
+        function showCountdownScreen()
+        {
+            state.revealed = false;
+            dom.sceneCountdown.classList.remove("is-hidden");
+            dom.body.classList.add("countdown-locked");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        /* =====================================================================
+           POLAROID GALLERY & LIGHTBOX
+           ===================================================================== */
+        function renderMemories()
+        {
+            dom.polaroidGrid.innerHTML = "";
+
+            CONFIG.memories.forEach(function (item, index)
+            {
+                const card = document.createElement("button");
+                card.type = "button";
+                card.className = "polaroid-card";
+                card.style.setProperty("--tilt", item.tilt);
+                card.setAttribute("aria-label", "Open memory: " + item.caption);
+
+                card.innerHTML =
+                    '<div class="polaroid-photo-wrap">' +
+                        '<img src="' + item.src + '" alt="' + item.caption + '" loading="lazy">' +
+                    '</div>' +
+                    '<p class="polaroid-caption">' + item.caption + '</p>' +
+                    '<p class="polaroid-date">' + item.date + '</p>';
+
+                card.addEventListener("click", function ()
+                {
+                    openLightbox(index);
+                });
+
+                dom.polaroidGrid.appendChild(card);
+            });
+        }
+
+        function updateLightboxView()
+        {
+            const item = CONFIG.memories[state.activeMemoryIndex];
+            if (!item)
+            {
+                return;
+            }
+            dom.lbImage.src = item.src;
+            dom.lbImage.alt = item.caption;
+            dom.lbCaption.textContent = item.caption;
+            dom.lbDate.textContent = item.date + " • " + (state.activeMemoryIndex + 1) + " / " + CONFIG.memories.length;
+        }
+
+        function openLightbox(index)
+        {
+            state.activeMemoryIndex = index;
+            updateLightboxView();
+            dom.lightbox.classList.add("is-open");
+        }
+
+        function closeLightbox()
+        {
+            dom.lightbox.classList.remove("is-open");
+        }
+
+        function stepLightbox(delta)
+        {
+            const total = CONFIG.memories.length;
+            state.activeMemoryIndex = (state.activeMemoryIndex + delta + total) % total;
+            updateLightboxView();
+        }
+
+        /* =====================================================================
+           60 FPS AMBIENT CANVAS (CHERRY BLOSSOM PETALS, BOKEH & FIREWORKS)
+           ===================================================================== */
+        const ambientEngine = (function ()
+        {
+            const ctx = dom.canvas.getContext("2d");
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+            let animFrameId = null;
+            let lastFireworkTime = 0;
+
+            const petals = [];
+            const bokehOrbs = [];
+            const sparks = [];
+            const shootingStars = [];
+            let lastStarTime = 0;
+
+            function resize()
+            {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                width = window.innerWidth;
+                height = window.innerHeight;
+                dom.canvas.width = Math.floor(width * dpr);
+                dom.canvas.height = Math.floor(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            function createPetal(randomY)
+            {
+                return {
+                    x: Math.random() * width,
+                    y: randomY ? Math.random() * height : -20 - Math.random() * 60,
+                    size: 5 + Math.random() * 7.5,
+                    speedY: 0.45 + Math.random() * 0.85,
+                    speedX: 0.25 + Math.random() * 0.55,
+                    swayAmp: 0.4 + Math.random() * 0.9,
+                    swayFreq: 0.008 + Math.random() * 0.014,
+                    phase: Math.random() * Math.PI * 2,
+                    rotation: Math.random() * Math.PI * 2,
+                    rotSpeed: (Math.random() - 0.5) * 0.025,
+                    flipPhase: Math.random() * Math.PI * 2,
+                    opacity: 0.38 + Math.random() * 0.48,
+                    hueShift: Math.random() > 0.5 ? "#ffb3d1" : "#ff85b3"
+                };
+            }
+
+            function createBokeh()
+            {
+                return {
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: 14 + Math.random() * 34,
+                    speedY: -0.12 - Math.random() * 0.24,
+                    driftX: (Math.random() - 0.5) * 0.18,
+                    alpha: 0.04 + Math.random() * 0.09,
+                    pulsePhase: Math.random() * Math.PI * 2,
+                    color: Math.random() > 0.35 ? "255, 115, 172" : "255, 224, 182"
+                };
+            }
+
+            function spawnFirework(cx, cy)
+            {
+                const count = 24 + Math.floor(Math.random() * 14);
+                const palette = ["#ffd1e3", "#ff85b3", "#fff3dc", "#ff5fa2"];
+                const baseColor = palette[Math.floor(Math.random() * palette.length)];
+
+                for (let i = 0; i < count; i++)
+                {
+                    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+                    const speed = 1.1 + Math.random() * 2.4;
+                    sparks.push(
+                    {
+                        x: cx,
+                        y: cy,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        life: 1,
+                        decay: 0.014 + Math.random() * 0.012,
+                        radius: 1.4 + Math.random() * 1.6,
+                        color: baseColor
+                    });
+                }
+            }
+
+            function triggerCelebrationBurst()
+            {
+                spawnFirework(width * 0.26, height * 0.26);
+                setTimeout(function ()
+                {
+                    spawnFirework(width * 0.74, height * 0.22);
+                }, 260);
+                setTimeout(function ()
+                {
+                    spawnFirework(width * 0.52, height * 0.18);
+                }, 540);
+            }
+
+            function drawPetal(p)
+            {
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rotation);
+                const tumble = 0.45 + 0.55 * Math.abs(Math.cos(p.flipPhase));
+                ctx.scale(1, tumble);
+
+                const grad = ctx.createRadialGradient(0, -p.size * 0.2, 1, 0, 0, p.size);
+                grad.addColorStop(0, "rgba(255, 240, 246, " + p.opacity + ")");
+                grad.addColorStop(0.6, p.hueShift);
+                grad.addColorStop(1, "rgba(255, 77, 148, 0.25)");
+
+                ctx.fillStyle = grad;
+                ctx.globalAlpha = p.opacity;
+                ctx.beginPath();
+                ctx.moveTo(0, -p.size);
+                ctx.bezierCurveTo(p.size * 0.85, -p.size * 0.4, p.size * 0.75, p.size * 0.8, 0, p.size);
+                ctx.bezierCurveTo(-p.size * 0.75, p.size * 0.8, -p.size * 0.85, -p.size * 0.4, 0, -p.size);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function tick(timestamp)
+            {
+                ctx.clearRect(0, 0, width, height);
+
+                /* 1. Floating Bokeh Orbs */
+                for (let i = 0; i < bokehOrbs.length; i++)
+                {
+                    const b = bokehOrbs[i];
+                    b.y += b.speedY;
+                    b.x += b.driftX;
+                    b.pulsePhase += 0.015;
+
+                    if (b.y < -b.radius * 2)
+                    {
+                        b.y = height + b.radius * 2;
+                        b.x = Math.random() * width;
+                    }
+
+                    const liveAlpha = b.alpha * (0.7 + 0.3 * Math.sin(b.pulsePhase));
+                    const grad = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.radius);
+                    grad.addColorStop(0, "rgba(" + b.color + ", " + liveAlpha + ")");
+                    grad.addColorStop(1, "rgba(" + b.color + ", 0)");
+
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(b.x, b.y, b.radius, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                /* 2. Drifting Cherry Blossom Petals */
+                for (let i = 0; i < petals.length; i++)
+                {
+                    const p = petals[i];
+                    p.phase += p.swayFreq;
+                    p.flipPhase += 0.025;
+                    p.rotation += p.rotSpeed;
+                    p.y += p.speedY;
+                    p.x += p.speedX + Math.sin(p.phase) * p.swayAmp;
+
+                    if (p.y > height + 24 || p.x > width + 30)
+                    {
+                        petals[i] = createPetal(false);
+                        petals[i].x = Math.random() * width * 0.9;
+                    }
+
+                    drawPetal(p);
+                }
+
+                /* 3. Occasional Gentle Sky Fireworks */
+                if (timestamp - lastFireworkTime > 4200)
+                {
+                    lastFireworkTime = timestamp;
+                    spawnFirework(
+                        width * (0.18 + Math.random() * 0.64),
+                        height * (0.14 + Math.random() * 0.28)
+                    );
+                }
+
+                for (let i = sparks.length - 1; i >= 0; i--)
+                {
+                    const s = sparks[i];
+                    s.x += s.vx;
+                    s.y += s.vy;
+                    s.vy += 0.025;
+                    s.vx *= 0.985;
+                    s.vy *= 0.985;
+                    s.life -= s.decay;
+
+                    if (s.life <= 0)
+                    {
+                        sparks.splice(i, 1);
+                        continue;
+                    }
+
+                    ctx.save();
+                    ctx.globalAlpha = s.life * 0.85;
+                    ctx.fillStyle = s.color;
+                    ctx.shadowColor = s.color;
+                    ctx.shadowBlur = 10;
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.radius * s.life, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                /* 4. Occasional Gentle Shooting Stars */
+                if (timestamp - lastStarTime > 6400)
+                {
+                    lastStarTime = timestamp;
+                    shootingStars.push(
+                    {
+                        x: width * (0.15 + Math.random() * 0.7),
+                        y: height * (0.05 + Math.random() * 0.22),
+                        vx: 4.5 + Math.random() * 3.5,
+                        vy: 2.2 + Math.random() * 1.8,
+                        length: 55 + Math.random() * 45,
+                        life: 1
+                    });
+                }
+
+                for (let i = shootingStars.length - 1; i >= 0; i--)
+                {
+                    const st = shootingStars[i];
+                    st.x += st.vx;
+                    st.y += st.vy;
+                    st.life -= 0.022;
+
+                    if (st.life <= 0)
+                    {
+                        shootingStars.splice(i, 1);
+                        continue;
+                    }
+
+                    ctx.save();
+                    const tailX = st.x - st.vx * (st.length / 6);
+                    const tailY = st.y - st.vy * (st.length / 6);
+                    const grad = ctx.createLinearGradient(st.x, st.y, tailX, tailY);
+                    grad.addColorStop(0, "rgba(255, 245, 232, " + (st.life * 0.9) + ")");
+                    grad.addColorStop(0.5, "rgba(255, 160, 200, " + (st.life * 0.45) + ")");
+                    grad.addColorStop(1, "rgba(255, 160, 200, 0)");
+
+                    ctx.strokeStyle = grad;
+                    ctx.lineWidth = 2;
+                    ctx.lineCap = "round";
+                    ctx.beginPath();
+                    ctx.moveTo(st.x, st.y);
+                    ctx.lineTo(tailX, tailY);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+
+                animFrameId = window.requestAnimationFrame(tick);
+            }
+
+            function init()
+            {
+                resize();
+                window.addEventListener("resize", resize);
+
+                const petalCount = width < 768 ? 22 : 34;
+                const bokehCount = width < 768 ? 14 : 22;
+
+                for (let i = 0; i < petalCount; i++)
+                {
+                    petals.push(createPetal(true));
+                }
+                for (let i = 0; i < bokehCount; i++)
+                {
+                    bokehOrbs.push(createBokeh());
+                }
+
+                if (animFrameId)
+                {
+                    window.cancelAnimationFrame(animFrameId);
+                }
+                animFrameId = window.requestAnimationFrame(tick);
+            }
+
+            return {
+                init: init,
+                triggerCelebrationBurst: triggerCelebrationBurst,
+                spawnFireworkAt: spawnFirework
+            };
+        })();
+
+        /* =====================================================================
+           INITIALIZATION & EVENT WIRING
+           ===================================================================== */
+        /* =====================================================================
+           SWEET VOICE NOTE CONTROLLER (WAVEFORM, SEEKING & AUTO-DUCKING)
+           ===================================================================== */
+        const voiceController = (function ()
+        {
+            const barHeights =
+            [
+                24, 42, 58, 36, 72, 88, 60, 44, 78, 94, 66, 50,
+                84, 96, 70, 48, 62, 86, 74, 40, 56, 90, 80, 52,
+                68, 92, 64, 46, 76, 88, 54, 38, 62, 70, 46, 28
+            ];
+            let barElements = [];
+
+            function formatTime(sec)
+            {
+                if (!Number.isFinite(sec) || sec < 0)
+                {
+                    return "0:00";
+                }
+                const mins = Math.floor(sec / 60);
+                const secs = Math.floor(sec % 60);
+                return mins + ":" + String(secs).padStart(2, "0");
+            }
+
+            function buildWaveform()
+            {
+                dom.voiceWaveform.innerHTML = "";
+                barElements = [];
+
+                barHeights.forEach(function (pct)
+                {
+                    const bar = document.createElement("span");
+                    bar.className = "wave-bar";
+                    bar.style.height = pct + "%";
+                    dom.voiceWaveform.appendChild(bar);
+                    barElements.push(bar);
+                });
+            }
+
+            function syncProgress()
+            {
+                const duration = dom.voiceAudio.duration || 31.6;
+                const current = dom.voiceAudio.currentTime || 0;
+                const ratio = duration > 0 ? Math.min(1, Math.max(0, current / duration)) : 0;
+                const playedCount = Math.floor(ratio * barElements.length);
+
+                barElements.forEach(function (bar, idx)
+                {
+                    bar.classList.toggle("is-played", idx < playedCount);
+                    bar.classList.toggle("is-current", idx === playedCount && !dom.voiceAudio.paused);
+                });
+
+                dom.voiceWaveform.setAttribute("aria-valuenow", String(Math.round(ratio * 100)));
+                dom.voiceTime.textContent = formatTime(current) + " / " + formatTime(duration);
+            }
+
+            function setPlayingUI(isPlaying)
+            {
+                dom.voicePlayBtn.classList.toggle("is-playing", isPlaying);
+                dom.voicePlayBtn.setAttribute("aria-pressed", isPlaying ? "true" : "false");
+                dom.voiceWaveform.classList.toggle("is-active", isPlaying);
+                dom.voiceIconPlay.style.display = isPlaying ? "none" : "block";
+                dom.voiceIconPause.style.display = isPlaying ? "block" : "none";
+                musicEngine.setDucking(isPlaying);
+            }
+
+            function togglePlay()
+            {
+                if (dom.voiceAudio.paused)
+                {
+                    dom.voiceAudio.play().then(function ()
+                    {
+                        setPlayingUI(true);
+                    }).catch(function ()
+                    {
+                        setPlayingUI(false);
+                    });
+                }
+                else
+                {
+                    dom.voiceAudio.pause();
+                    setPlayingUI(false);
+                }
+            }
+
+            function seekByRatio(ratio)
+            {
+                const duration = dom.voiceAudio.duration || 31.6;
+                if (duration > 0)
+                {
+                    dom.voiceAudio.currentTime = Math.min(duration, Math.max(0, ratio * duration));
+                    syncProgress();
+                }
+            }
+
+            function init()
+            {
+                dom.voiceSubtitle.textContent = CONFIG.voiceNoteSubtitle;
+                dom.voiceTranscriptBox.textContent = CONFIG.voiceNoteTranscript;
+                buildWaveform();
+                syncProgress();
+
+                dom.voicePlayBtn.addEventListener("click", togglePlay);
+
+                dom.voiceReplayBtn.addEventListener("click", function ()
+                {
+                    dom.voiceAudio.currentTime = 0;
+                    dom.voiceAudio.play().then(function ()
+                    {
+                        setPlayingUI(true);
+                    }).catch(function ()
+                    {
+                        setPlayingUI(false);
+                    });
+                });
+
+                dom.voiceTranscriptBtn.addEventListener("click", function ()
+                {
+                    const isOpen = dom.voiceTranscriptBox.classList.toggle("is-open");
+                    dom.voiceTranscriptBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+                    dom.voiceTranscriptBtn.textContent = isOpen ? "Hide Written Note" : "Read Written Note";
+                });
+
+                dom.voiceWaveform.addEventListener("click", function (event)
+                {
+                    const rect = dom.voiceWaveform.getBoundingClientRect();
+                    if (rect.width > 0)
+                    {
+                        const ratio = (event.clientX - rect.left) / rect.width;
+                        seekByRatio(ratio);
+                    }
+                });
+
+                dom.voiceWaveform.addEventListener("keydown", function (event)
+                {
+                    const duration = dom.voiceAudio.duration || 31.6;
+                    if (event.key === "ArrowRight")
+                    {
+                        event.preventDefault();
+                        seekByRatio(((dom.voiceAudio.currentTime || 0) + 3) / duration);
+                    }
+                    else if (event.key === "ArrowLeft")
+                    {
+                        event.preventDefault();
+                        seekByRatio(((dom.voiceAudio.currentTime || 0) - 3) / duration);
+                    }
+                });
+
+                dom.voiceAudio.addEventListener("loadedmetadata", syncProgress);
+                dom.voiceAudio.addEventListener("timeupdate", syncProgress);
+                dom.voiceAudio.addEventListener("ended", function ()
+                {
+                    setPlayingUI(false);
+                    syncProgress();
+                    ambientEngine.triggerCelebrationBurst();
+                });
+            }
+
+            return { init: init };
+        })();
+
+        function initVisualPolish()
+        {
+            /* 1. Scroll-triggered staggered Polaroid entrance */
+            const cards = Array.from(document.querySelectorAll(".polaroid-card"));
+            if ("IntersectionObserver" in window)
+            {
+                cards.forEach(function (card, idx)
+                {
+                    card.classList.add("reveal-pending");
+                    card.style.transitionDelay = (idx % 4) * 75 + "ms";
+                });
+
+                const observer = new IntersectionObserver(function (entries)
+                {
+                    entries.forEach(function (entry)
+                    {
+                        if (entry.isIntersecting)
+                        {
+                            entry.target.classList.remove("reveal-pending");
+                            entry.target.classList.add("is-revealed");
+                            setTimeout(function ()
+                            {
+                                entry.target.style.transitionDelay = "0ms";
+                            }, 550);
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.14 });
+
+                cards.forEach(function (card)
+                {
+                    observer.observe(card);
+                });
+            }
+
+            /* 2. Interactive sky fireworks when clicking open areas of the Hero scene */
+            dom.sceneHero.addEventListener("click", function (event)
+            {
+                if (event.target.closest("button, a"))
+                {
+                    return;
+                }
+                ambientEngine.spawnFireworkAt(event.clientX, event.clientY);
+            });
+
+            /* 3. Subtle organic mouse parallax on cherry blossom & lantern */
+            window.addEventListener("mousemove", function (event)
+            {
+                const nx = (event.clientX / window.innerWidth - 0.5) * 10;
+                const ny = (event.clientY / window.innerHeight - 0.5) * 8;
+
+                if (dom.blossomOverlay)
+                {
+                    dom.blossomOverlay.style.marginLeft = (nx * 0.6) + "px";
+                    dom.blossomOverlay.style.marginTop = (ny * 0.5) + "px";
+                }
+                if (dom.lanternWrap)
+                {
+                    dom.lanternWrap.style.marginLeft = (-nx * 0.45) + "px";
+                }
+            }, { passive: true });
+        }
+
+        function initApp()
+        {
+            /* Populate personalized text from CONFIG */
+            dom.countdownRecipient.textContent = CONFIG.recipientName;
+            dom.countdownSubtitle.textContent = CONFIG.countdownSubtitle;
+            dom.heroDedication.textContent = CONFIG.heroDedication;
+            dom.heroSubtitle.textContent = CONFIG.heroSubtitle;
+            dom.gallerySubtitle.textContent = CONFIG.gallerySubtitle;
+            dom.footerSignoff.textContent = CONFIG.footerSignoff;
+
+            /* Build Polaroid memories grid */
+            renderMemories();
+
+            /* Start live countdown ticker */
+            updateCountdown();
+            if (state.countdownTimerId)
+            {
+                clearInterval(state.countdownTimerId);
+            }
+            state.countdownTimerId = setInterval(updateCountdown, 1000);
+
+            /* Start 60 FPS ambient canvas */
+            ambientEngine.init();
+
+            /* Initialize sweet voice note player & visual polish */
+            voiceController.init();
+            initVisualPolish();
+
+            /* Bind interactive controls */
+            dom.btnEnterSurprise.addEventListener("click", function ()
+            {
+                revealMainExperience(true);
+            });
+
+            dom.btnBackCountdown.addEventListener("click", function ()
+            {
+                if (state.revealed)
+                {
+                    showCountdownScreen();
+                }
+                else
+                {
+                    revealMainExperience(true);
+                }
+            });
+
+            dom.btnReplayCountdown.addEventListener("click", function ()
+            {
+                showCountdownScreen();
+            });
+
+            dom.btnMusicToggle.addEventListener("click", function ()
+            {
+                setMusicState(!state.musicPlaying);
+            });
+
+            dom.lbClose.addEventListener("click", closeLightbox);
+            dom.lbPrev.addEventListener("click", function ()
+            {
+                stepLightbox(-1);
+            });
+            dom.lbNext.addEventListener("click", function ()
+            {
+                stepLightbox(1);
+            });
+
+            dom.lightbox.addEventListener("click", function (event)
+            {
+                if (event.target === dom.lightbox)
+                {
+                    closeLightbox();
+                }
+            });
+
+            document.addEventListener("keydown", function (event)
+            {
+                if (!dom.lightbox.classList.contains("is-open"))
+                {
+                    return;
+                }
+                if (event.key === "Escape")
+                {
+                    closeLightbox();
+                }
+                else if (event.key === "ArrowLeft")
+                {
+                    stepLightbox(-1);
+                }
+                else if (event.key === "ArrowRight")
+                {
+                    stepLightbox(1);
+                }
+            });
+        }
+
+        window.addEventListener("DOMContentLoaded", initApp);
+    </script>
+</body>
+</html>
